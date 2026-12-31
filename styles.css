@@ -65,13 +65,19 @@ body {
 }
 
 .apps {
+  --apps-gap: clamp(0.55rem, 1.6vmin, 1.25rem);
   min-height: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: clamp(0.55rem, 1.6vmin, 1.25rem);
+  grid-template-rows: repeat(3, 1fr);
+  gap: var(--apps-gap);
   place-items: center;
   animation: rise 0.85s ease-out 0.08s both;
+}
+
+.apps .app:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  width: calc((100% - var(--apps-gap)) / 2);
 }
 
 .app {
@@ -152,7 +158,8 @@ body {
   }
 
   .apps {
-    gap: clamp(0.45rem, 1.8vmin, 0.85rem);
+    --apps-gap: clamp(0.45rem, 1.8vmin, 0.85rem);
+    gap: var(--apps-gap);
   }
 
   .app {
@@ -176,6 +183,26 @@ body {
   }
 
   .apps {
-    gap: 0.45rem;
+    --apps-gap: 0.45rem;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: var(--apps-gap);
+  }
+
+  .apps .app {
+    grid-column: span 2;
+  }
+
+  .apps .app:last-child:nth-child(odd) {
+    grid-column: span 2;
+    width: 100%;
+  }
+
+  .apps .app:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .apps .app:nth-child(5) {
+    grid-column: 4 / span 2;
   }
 }
